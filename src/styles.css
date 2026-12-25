@@ -1,1 +1,315 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Vibrant Animated Gradient Background */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb, #d4fc79);
+  background-size: 400% 400%;
+  animation: gradientBG 14s ease infinite;
+  min-height: 100vh;
+  color: #1e293b;
+}
+
+/* Bold Multi-Color Navigation Bar */
+.navbar {
+  background: linear-gradient(90deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  box-shadow: 0 6px 20px rgba(168, 85, 247, 0.35);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.navbar nav a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  margin-left: 1.5rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 20px;
+  transition: all 0.25s ease;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* Main Layout */
+.main-content, .container {
+  max-width: 940px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  animation: fadeSlideUp 0.45s ease-out;
+}
+
+/* Colorful Top-Border Glass Cards */
+.card {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  padding: 1.85rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(99, 102, 241, 0.14);
+  margin-bottom: 1.75rem;
+  border-top: 5px solid transparent;
+  border-image: linear-gradient(90deg, #6366f1, #ec4899, #f59e0b) 1;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: fadeSlideUp 0.5s ease-out;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px rgba(168, 85, 247, 0.22);
+}
+
+.card h2, .card h3 {
+  margin-top: 0;
+  background: linear-gradient(90deg, #4f46e5, #db2777);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+
+/* Dashboard Hero & Vibrant Stat Card */
+.dashboard-box {
+  text-align: center;
+  padding: 3rem 1.5rem;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+  color: white;
+  border-radius: 16px;
+  padding: 1.75rem;
+  margin: 1.75rem auto;
+  max-width: 270px;
+  box-shadow: 0 10px 25px rgba(236, 72, 153, 0.35);
+  animation: popIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stat-card:hover {
+  transform: scale(1.06) rotate(-1deg);
+  box-shadow: 0 14px 32px rgba(99, 102, 241, 0.45);
+}
+
+.stat-number {
+  display: block;
+  font-size: 3.2rem;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.1;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.stat-label {
+  display: block;
+  margin-top: 0.5rem;
+  font-weight: 600;
+  color: #fdf4ff;
+  letter-spacing: 0.4px;
+}
+
+/* Form Elements */
+.form-group {
+  margin-bottom: 1.15rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  color: #4338ca;
+}
+
+input {
+  width: 100%;
+  padding: 0.7rem 0.95rem;
+  border: 2px solid #e0e7ff;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  background-color: #f8fafc;
+  transition: all 0.2s ease;
+}
+
+input:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: #a855f7;
+  box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.18);
+}
+
+.search-box {
+  margin-bottom: 1.25rem;
+  border-color: #fbcfe8;
+}
+
+.search-box:focus {
+  border-color: #ec4899;
+  box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.18);
+}
+
+/* Validation Error Animation */
+.error {
+  color: #e11d48;
+  font-weight: 600;
+  font-size: 0.85rem;
+  display: block;
+  margin-top: 0.3rem;
+  animation: slideDownFade 0.25s ease-out;
+}
+
+/* Colorful Gradient Buttons */
+button, .btn-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+  color: white;
+  border: none;
+  padding: 0.7rem 1.4rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+  margin-right: 0.5rem;
+  box-shadow: 0 4px 14px rgba(236, 72, 153, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+button:hover, .btn-primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.45);
+  filter: brightness(1.06);
+}
+
+button:active, .btn-primary:active {
+  transform: translateY(0) scale(0.97);
+}
+
+button.secondary {
+  background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+  box-shadow: 0 4px 12px rgba(6, 182, 212, 0.35);
+}
+
+button.danger {
+  background: linear-gradient(135deg, #f97316 0%, #e11d48 100%);
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+}
+
+button.danger:hover {
+  box-shadow: 0 8px 18px rgba(225, 29, 72, 0.45);
+}
+
+/* Vibrant Status Alert Banner */
+.alert {
+  background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  padding: 0.95rem 1.25rem;
+  border-radius: 10px;
+  margin-bottom: 1.25rem;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3);
+  animation: slideDownFade 0.35s ease-out;
+}
+
+/* Colorful Table & Animated Rows */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.9rem 0.85rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+th {
+  background: linear-gradient(90deg, #eef2ff 0%, #fdf2f8 100%);
+  color: #4f46e5;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.6px;
+}
+
+tbody tr {
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  animation: fadeSlideUp 0.35s ease-out;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #faf5ff;
+}
+
+tbody tr:hover {
+  background-color: #fce7f3;
+}
+
+.empty-state {
+  text-align: center;
+  color: #7e22ce;
+  padding: 1.5rem;
+  font-weight: 600;
+  animation: fadeSlideUp 0.3s ease-out;
+}
