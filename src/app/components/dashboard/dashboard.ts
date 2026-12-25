@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { StudentService } from '../../services/student';
 
@@ -11,9 +11,11 @@ import { StudentService } from '../../services/student';
 })
 export class Dashboard implements OnInit {
   private studentService = inject(StudentService);
-  totalStudents = 0;
+  totalStudents = signal(0);
 
   ngOnInit(): void {
-    this.totalStudents = this.studentService.getStudents().length;
+    this.studentService.getStudents().subscribe(data => {
+      this.totalStudents.set(data.length);
+    });
   }
 }

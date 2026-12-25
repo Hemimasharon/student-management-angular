@@ -48,13 +48,18 @@ export class StudentForm implements OnChanges {
     };
 
     if (this.studentToEdit) {
-      this.studentService.updateStudent({ id: this.studentToEdit.id, ...studentData });
+      this.studentService.updateStudent({ id: this.studentToEdit.id, ...studentData })
+        .subscribe(() => {
+          this.studentForm.reset();
+          this.formSubmitted.emit();
+        });
     } else {
-      this.studentService.addStudent(studentData);
+      this.studentService.addStudent(studentData)
+        .subscribe(() => {
+          this.studentForm.reset();
+          this.formSubmitted.emit();
+        });
     }
-
-    this.studentForm.reset();
-    this.formSubmitted.emit();
   }
 
   onCancel(): void {

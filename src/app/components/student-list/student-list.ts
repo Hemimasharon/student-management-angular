@@ -24,18 +24,9 @@ export class StudentList implements OnInit {
   }
 
   loadStudents(): void {
-    const allStudents = this.studentService.getStudents();
-    const term = this.searchTerm.toLowerCase().trim();
-
-    if (!term) {
-      this.students = allStudents;
-    } else {
-      this.students = allStudents.filter(s =>
-        s.fullName.toLowerCase().includes(term) ||
-        s.email.toLowerCase().includes(term) ||
-        s.course.toLowerCase().includes(term)
-      );
-    }
+    this.studentService.getStudents(this.searchTerm).subscribe(data => {
+      this.students = data;
+    });
   }
 
   onFormSaved(): void {
@@ -54,12 +45,13 @@ export class StudentList implements OnInit {
   onDelete(student: Student): void {
     const confirmed = confirm(`Are you sure you want to delete ${student.fullName}?`);
     if (confirmed) {
-      this.studentService.deleteStudent(student.id);
-      if (this.selectedStudent?.id === student.id) {
-        this.selectedStudent = null;
-      }
-      this.statusMessage = 'Student deleted.';
-      this.loadStudents();
+      this.studentService.deleteStudent(student.id).subscribe(() => {
+        if (this.selectedStudent?.id === student.id) {
+          this.selectedStudent = null;
+        }
+        this.statusMessage = 'Student deleted.';
+        this.loadStudents();
+      });
     }
   }
 }
